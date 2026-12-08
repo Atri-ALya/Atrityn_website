@@ -9774,10 +9774,10 @@ body.light-theme .rounded-border13 {
 }
 </style>
 <style id="o4u-bg-v1">
-.about2-expand-frame[data-artist-layer="4"] .about2-artist-side-decor { display: none !important; }
+.about2-expand-frame.has-artist[data-artist-layer="4"] .about2-artist-side-decor { display: none !important; }
 </style>
 <style id="o4u-desktop-scrim-v1">
-.about2-expand-frame[data-artist-layer="4"] .about2-expand-scrim {
+.about2-expand-frame.has-artist[data-artist-layer="4"] .about2-expand-scrim {
     background-color: var(--o4u-scrim, rgba(58, 58, 58, 0.82));
 }
 </style>
@@ -11302,6 +11302,7 @@ function openAbout2Expand(item, rectOverride, radiusOverride) {
     frame.classList.remove('has-skins');
 
     frame.classList.toggle('has-artist', item.id === 'a2-item1');
+    if (item.id !== 'a2-item1') frame.removeAttribute('data-artist-layer');
 
     frame.classList.toggle('has-facts', item.id === 'a2-item4');
 
@@ -11627,6 +11628,7 @@ function closeAbout2Expand() {
         if (metroSection) metroSection.style.display = 'none';
         if (metroStations) metroStations.style.display = 'none';
         about2ArtistLayer = 0;
+        frame.removeAttribute('data-artist-layer');
         about2HobbiesLayer = 0;
         about2ExpandItemId = null;
 
