@@ -9782,30 +9782,41 @@ body.light-theme .rounded-border13 {
 }
 </style>
 <style id="o4u-theme-v1">
-#about2O4UThemeBtn {
+.about2-artist-links .about2-o4u-theme-pill {
     display: none;
     position: absolute;
-    top: 735px;
-    left: 1745px;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    background: #111111;
-    cursor: pointer;
-    z-index: 2;
-    transition: transform 0.2s ease, background-color 0.32s ease;
+    left: calc(100% + 16px);
+    top: 0;
+    margin: 0;
+    box-sizing: content-box;
+    font-family: inherit;
+    line-height: normal;
+    align-items: center;
+    justify-content: center;
 }
-html[data-o4u-theme="dark"] #about2O4UThemeBtn { background: #9d9c9c; }
-#about2O4UThemeBtn:hover { transform: scale(1.08); }
-.about2-expand-frame.has-artist[data-artist-layer="4"] #about2O4UThemeBtn {
+.about2-expand-frame.has-artist[data-artist-layer="4"] .about2-artist-links .about2-o4u-theme-pill {
+    display: inline-flex;
+}
+.o4u-theme-svg {
+    width: 1.25em;
+    height: 1.25em;
     display: block;
-    animation: o4uThemeBtnIn 0.32s ease;
+    overflow: visible;
+    color: inherit;
 }
-@keyframes o4uThemeBtnIn { from { opacity: 0; } to { opacity: 1; } }
+.o4u-moon-crescent, .o4u-sparkle, .o4u-sun-disc { fill: currentColor; }
+.o4u-sun-rays line { stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.o4u-moon-group, .o4u-sun-group {
+    transform-box: view-box;
+    transform-origin: center;
+    transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.o4u-moon-group { opacity: 0; transform: scale(0.5) rotate(90deg); }
+.o4u-sun-group { opacity: 1; transform: scale(1) rotate(0deg); }
+html[data-o4u-theme="dark"] .o4u-moon-group { opacity: 1; transform: scale(1) rotate(0deg); }
+html[data-o4u-theme="dark"] .o4u-sun-group { opacity: 0; transform: scale(0.5) rotate(-90deg); }
 @media screen and (max-width: 900px), screen and (hover: none) and (pointer: coarse) {
-    #about2O4UThemeBtn { display: none !important; }
+    .about2-artist-links .about2-o4u-theme-pill { display: none !important; }
 }
 </style>
 </head>
@@ -10742,8 +10753,30 @@ html[data-o4u-theme="dark"] #about2O4UThemeBtn { background: #9d9c9c; }
             <a href="https://t.me/egornatstg" class="about2-artist-btn" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Telegram</a>
             <a href="https://www.instagram.com/egornats" class="about2-artist-btn" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Instagram</a>
             <a href="https://www.vk.com/egornatsmusic" class="about2-artist-btn" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">VK</a>
+            <button type="button" id="about2O4UThemeBtn" class="about2-artist-btn about2-o4u-theme-pill" aria-label="Переключить тему слоя" aria-pressed="false" onclick="window.toggleAbout2O4UTheme && window.toggleAbout2O4UTheme(event)">
+                <svg class="o4u-theme-svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <g class="o4u-moon-group">
+                        <path class="o4u-moon-crescent" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        <path class="o4u-sparkle" d="M0,-1 L0.35,-0.35 L1,0 L0.35,0.35 L0,1 L-0.35,0.35 L-1,0 L-0.35,-0.35 Z" transform="translate(18.4,6.6) scale(2.3)"></path>
+                        <path class="o4u-sparkle" d="M0,-1 L0.35,-0.35 L1,0 L0.35,0.35 L0,1 L-0.35,0.35 L-1,0 L-0.35,-0.35 Z" transform="translate(21.5,9.5) scale(1.4)"></path>
+                        <path class="o4u-sparkle" d="M0,-1 L0.35,-0.35 L1,0 L0.35,0.35 L0,1 L-0.35,0.35 L-1,0 L-0.35,-0.35 Z" transform="translate(23,13) scale(0.85)"></path>
+                    </g>
+                    <g class="o4u-sun-group">
+                        <circle class="o4u-sun-disc" cx="12" cy="12" r="6"></circle>
+                        <g class="o4u-sun-rays">
+                            <line x1="12" y1="1.5" x2="12" y2="3.5"></line>
+                            <line x1="12" y1="20.5" x2="12" y2="22.5"></line>
+                            <line x1="1.5" y1="12" x2="3.5" y2="12"></line>
+                            <line x1="20.5" y1="12" x2="22.5" y2="12"></line>
+                            <line x1="4.4" y1="4.4" x2="5.8" y2="5.8"></line>
+                            <line x1="18.2" y1="18.2" x2="19.6" y2="19.6"></line>
+                            <line x1="4.4" y1="19.6" x2="5.8" y2="18.2"></line>
+                            <line x1="18.2" y1="5.8" x2="19.6" y2="4.4"></line>
+                        </g>
+                    </g>
+                </svg>
+            </button>
         </div>
-        <button type="button" id="about2O4UThemeBtn" aria-label="Тёмная тема" aria-pressed="false" onclick="window.toggleAbout2O4UTheme && window.toggleAbout2O4UTheme(event)"></button>
         <div id="about2ArtistLayerPills" class="about2-artist-layer-pills" role="tablist" aria-label="Переключение слоёв">
             <button type="button" class="about2-artist-layer-pill" data-layer="1" aria-label="Слой 1" onclick="event.stopPropagation(); window.goToAboutArtistLayer && window.goToAboutArtistLayer(1);">1</button>
             <button type="button" class="about2-artist-layer-pill" data-layer="2" aria-label="Слой 2" onclick="event.stopPropagation(); window.goToAboutArtistLayer && window.goToAboutArtistLayer(2);">2</button>
