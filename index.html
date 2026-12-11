@@ -5215,6 +5215,7 @@ body.light-theme .rounded-border13 {
             position: relative;
             width: 100%;
             height: 2.2em;
+            transform: translateY(50px);
         }
 
         #introLyric {
@@ -5223,7 +5224,7 @@ body.light-theme .rounded-border13 {
             right: 0;
             top: 50%;
             transform: translateY(-50%);
-            font-size: 1.4em;
+            font-size: 1.7em;
             font-weight: 700;
             line-height: 1.5;
             display: flex;
@@ -5238,7 +5239,7 @@ body.light-theme .rounded-border13 {
         }
 
         #introLyric.intro-note {
-            font-size: 2em;
+            font-size: 2.3em;
 
         }
         #introLyric.intro-note.intro-lyric-visible {
@@ -9781,6 +9782,19 @@ body.light-theme .rounded-border13 {
     background-color: var(--o4u-scrim, rgba(58, 58, 58, 0.82));
 }
 </style>
+<style id="intro-fireflies-v1">
+#introFireflies {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    display: none;
+}
+</style>
 <style id="o4u-theme-v1">
 .about2-artist-links .about2-o4u-theme-pill {
     display: none;
@@ -9859,6 +9873,7 @@ html[data-o4u-theme="dark"] .o4u-sun-group { opacity: 0; transform: scale(0.5) r
     </script>
 
     <div id="introOverlay">
+        <canvas id="introFireflies" aria-hidden="true"></canvas>
         <button id="introSkipBtn" class="intro-btn" type="button" data-en="Skip" data-ru="Пропустить">Пропустить</button>
 
         <div id="introStartScreen">
@@ -10154,15 +10169,15 @@ html[data-o4u-theme="dark"] .o4u-sun-group { opacity: 0; transform: scale(0.5) r
     <div id="home" class="section active">
         <div>
             <div class="title visible" data-en="Добро пожаловать на мой сайт" data-ru="Добро пожаловать на мой сайт">Добро пожаловать на мой сайт</div>
-            <div class="subtitle-gray visible" data-en="16 лет, увлечённый разработчик сайтов и развивающийся программист." data-ru="16 лет, увлечённый разработчик сайтов и развивающийся программист.">16 лет, увлечённый разработчик сайтов и развивающийся программист.</div>
+            <div class="subtitle-gray visible" data-en="17 лет, увлечённый разработчик сайтов и развивающийся программист." data-ru="17 лет, увлечённый разработчик сайтов и развивающийся программист.">17 лет, увлечённый разработчик сайтов и развивающийся программист.</div>
             <div class="subtitle-gray visible" data-en="Полностью самоучка. Разговариваю на русском и английском языке."data-ru="Полностью самоучка. Разговариваю на русском и английском языке.">Полностью самоучка. Разговариваю на русском и английском языке.</div>
 
             <div class="mobile-home-heading" aria-label="Главная">
                 <div class="mobile-home-title" data-en="Добро пожаловать на мой сайт" data-ru="Добро пожаловать на мой сайт">Добро пожаловать на мой сайт</div>
                 <div class="mobile-home-subtitle"
-                     data-en="16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Разговариваю на русском и английском языке."
-                     data-ru="16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Разговариваю на русском и английском языке.">
-                    16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>
+                     data-en="17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Разговариваю на русском и английском языке."
+                     data-ru="17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Разговариваю на русском и английском языке.">
+                    17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>
                     Полностью самоучка. Разговариваю на русском и английском языке.
                 </div>
             </div>
@@ -10234,7 +10249,7 @@ html[data-o4u-theme="dark"] .o4u-sun-group { opacity: 0; transform: scale(0.5) r
     <div id="about" class="section inactive">
         <div>
             <div class="title" data-en="About me" data-ru="Обо мне">Обо мне</div>
-            <div class="subtitle" data-en="16 years old, a passionate website developer and a growing programmer.<br>Completely self-taught. Fluent in Russian and English.<br>Programming for over 2 years now. <span class='about-recent-badge'>Recently<span class='about-recent-tooltip'>August 2026</span></span> got back into it." data-ru="16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Владею русским и английским языками.<br>В программировании уже более 2 лет. <span class='about-recent-badge'>Недавно<span class='about-recent-tooltip'>Август 2026</span></span> вернулся в сферу.">16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Владею русским и английским языками.<br>В программировании уже более 2 лет. <span class='about-recent-badge'>Недавно<span class='about-recent-tooltip'>Август 2026</span></span> вернулся в сферу.</div>
+            <div class="subtitle" data-en="17 years old, a passionate website developer and a growing programmer.<br>Completely self-taught. Fluent in Russian and English.<br>Programming for over 2 years now. <span class='about-recent-badge'>Recently<span class='about-recent-tooltip'>August 2026</span></span> got back into it." data-ru="17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Владею русским и английским языками.<br>В программировании уже более 2 лет. <span class='about-recent-badge'>Недавно<span class='about-recent-tooltip'>Август 2026</span></span> вернулся в сферу.">17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Владею русским и английским языками.<br>В программировании уже более 2 лет. <span class='about-recent-badge'>Недавно<span class='about-recent-tooltip'>Август 2026</span></span> вернулся в сферу.</div>
             <div class="studying-title visible" data-en="Изучаю" data-ru="Изучаю">Изучаю</div>
             <div class="studying-text visible" data-en="Стараюсь изучать все самостоятельно. В помощь мне<br>интернет видео и разные источники." data-ru="Стараюсь изучать все самостоятельно. В помощь мне<br>интернет видео и разные источники.">Стараюсь изучать все самостоятельно. В помощь мне<br>интернет видео и разные источники.</div>
             <div class="software-title visible" data-en="Программное обеспечение" data-ru="Программное обеспечение">Программное обеспечение</div>
@@ -15116,6 +15131,131 @@ document.addEventListener('dragstart', function(e) {
             lyricEl.style.transitionDuration = ms + 'ms';
         }
 
+        /* ===== Оранжевые светлячки в интро (только основное интро) ===== */
+        var FF_HUE_A = '246,74,41';
+        var FF_HUE_B = '255,118,72';
+        var FF_COUNT = { 1: 70, 2: 55, 3: 22, 4: 10 };
+        var FF_DPR_CAP = { 1: 2, 2: 2, 3: 1.25, 4: 1 };
+        var ffCanvas = document.getElementById('introFireflies');
+        var ffCtx = null, ffW = 0, ffH = 0, ffDpr = 1;
+        var ffParticles = [];
+        var ffRaf = null, ffLastT = null, ffRunning = false, ffFadeTimer = null;
+        var ffSpriteA = null, ffSpriteB = null;
+
+        function ffTier() {
+            return (window.PerfTier && typeof window.PerfTier.get === 'function') ? window.PerfTier.get() : 2;
+        }
+        function ffRand(a, b) { return a + Math.random() * (b - a); }
+        function ffSprite(hue) {
+            var size = 128, off = document.createElement('canvas');
+            off.width = size; off.height = size;
+            var c = off.getContext('2d'), r = size / 2;
+            var g = c.createRadialGradient(r, r, 0, r, r, r);
+            g.addColorStop(0, 'rgba(' + hue + ',0.45)');
+            g.addColorStop(1, 'rgba(' + hue + ',0)');
+            c.fillStyle = g;
+            c.beginPath(); c.arc(r, r, r, 0, Math.PI * 2); c.fill();
+            return off;
+        }
+        function ffTargetCount() {
+            var n = FF_COUNT[ffTier()] || 55;
+            if (window.isMobileUI && window.isMobileUI()) n = Math.max(6, Math.round(n * 0.45));
+            return n;
+        }
+        function ffSpawn(initial) {
+            var rMin = 1.2, rMax = 6;
+            var size = ffRand(rMin, rMax);
+            var f = (size - rMin) / (rMax - rMin);
+            return {
+                x: ffRand(0, 1000),
+                y: initial ? ffRand(1020, 1500) : ffRand(1020, 1120),
+                size: size,
+                speed: ffRand(18, 42) * (1 - f * 0.55),
+                driftAmp: ffRand(6, 22),
+                driftFreq: ffRand(0.15, 0.45),
+                drift: ffRand(0, Math.PI * 2),
+                maxAlpha: ffRand(0.35, 0.9) * (0.7 + f * 0.3),
+                hueA: Math.random() > 0.4
+            };
+        }
+        function ffResize() {
+            if (!ffCanvas) return;
+            ffDpr = Math.min(window.devicePixelRatio || 1, FF_DPR_CAP[ffTier()] || 2);
+            ffW = window.innerWidth; ffH = window.innerHeight;
+            ffCanvas.width = ffW * ffDpr; ffCanvas.height = ffH * ffDpr;
+            if (ffCtx) ffCtx.setTransform(ffDpr, 0, 0, ffDpr, 0, 0);
+        }
+        function ffDraw(t) {
+            if (!ffRunning) return;
+            if (ffLastT === null) ffLastT = t;
+            var dt = Math.min((t - ffLastT) / 1000, 0.05);
+            ffLastT = t;
+            var target = ffTargetCount();
+            while (ffParticles.length > target) ffParticles.pop();
+            while (ffParticles.length < target) ffParticles.push(ffSpawn(false));
+
+            ffCtx.clearRect(0, 0, ffW, ffH);
+            var light = document.body.classList.contains('light-theme');
+            ffCtx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+            var fadeZone = ffH * 0.16;
+            for (var i = 0; i < ffParticles.length; i++) {
+                var p = ffParticles[i];
+                p.y -= p.speed * dt;
+                p.drift += dt;
+                if (p.y < -50) { ffParticles[i] = ffSpawn(false); continue; }
+                var px = (p.x / 1000) * ffW + Math.sin(p.drift * p.driftFreq * Math.PI * 2) * p.driftAmp;
+                var py = (p.y / 1000) * ffH;
+                var fade = 1;
+                if (py > ffH - fadeZone) fade = Math.max(0, (ffH - py) / fadeZone);
+                else if (py < fadeZone) fade = Math.max(0, py / fadeZone);
+                var alpha = p.maxAlpha * fade;
+                if (alpha <= 0.005) continue;
+                var glowR = p.size * 6.5;
+                ffCtx.globalAlpha = alpha;
+                ffCtx.drawImage(p.hueA ? ffSpriteA : ffSpriteB, px - glowR, py - glowR, glowR * 2, glowR * 2);
+                ffCtx.globalAlpha = 1;
+                ffCtx.fillStyle = 'rgba(' + (p.hueA ? FF_HUE_A : FF_HUE_B) + ',' + alpha + ')';
+                ffCtx.beginPath(); ffCtx.arc(px, py, p.size, 0, Math.PI * 2); ffCtx.fill();
+            }
+            ffCtx.globalCompositeOperation = 'source-over';
+            ffRaf = requestAnimationFrame(ffDraw);
+        }
+        function introFirefliesStart() {
+            if (!ffCanvas || ffRunning || finished) return;
+            ffCtx = ffCanvas.getContext('2d');
+            if (!ffCtx) return;
+            if (!ffSpriteA) { ffSpriteA = ffSprite(FF_HUE_A); ffSpriteB = ffSprite(FF_HUE_B); }
+            if (ffFadeTimer) { clearTimeout(ffFadeTimer); ffFadeTimer = null; }
+            ffResize();
+            window.addEventListener('resize', ffResize);
+            ffParticles = [];
+            var n = ffTargetCount();
+            for (var i = 0; i < n; i++) ffParticles.push(ffSpawn(true));
+            ffCanvas.style.display = 'block';
+            ffCanvas.style.transition = 'none';
+            ffCanvas.style.opacity = '0';
+            void ffCanvas.offsetWidth;
+            ffCanvas.style.transition = 'opacity 800ms ease';
+            ffCanvas.style.opacity = '1';
+            ffRunning = true;
+            ffLastT = null;
+            ffRaf = requestAnimationFrame(ffDraw);
+        }
+        function introFirefliesStop() {
+            ffRunning = false;
+            if (ffRaf) { cancelAnimationFrame(ffRaf); ffRaf = null; }
+            if (ffFadeTimer) { clearTimeout(ffFadeTimer); ffFadeTimer = null; }
+            window.removeEventListener('resize', ffResize);
+            if (ffCanvas) { ffCanvas.style.display = 'none'; ffCanvas.style.opacity = '0'; }
+            ffParticles = [];
+        }
+        function introFirefliesFadeOut() {
+            if (!ffRunning || ffFadeTimer) return;
+            ffCanvas.style.transition = 'opacity 700ms ease';
+            ffCanvas.style.opacity = '0';
+            ffFadeTimer = setTimeout(introFirefliesStop, 760);
+        }
+
         function updateLyric(time) {
             var idx = pickLyricIndex(time);
             if (idx === currentLyricIndex) return;
@@ -15124,6 +15264,7 @@ document.addEventListener('dragstart', function(e) {
 
             setLyricFadeDuration(LYRIC_FADE_MS);
             lyricEl.classList.remove('intro-lyric-visible');
+            if (!item.text && !item.note && idx > 0) introFirefliesFadeOut();
 
             setTimeout(function () {
                 lyricEl.textContent = item.text;
@@ -15132,6 +15273,7 @@ document.addEventListener('dragstart', function(e) {
 
                     setLyricFadeDuration(item.fadeInMs || LYRIC_FADE_MS);
                     lyricEl.classList.add('intro-lyric-visible');
+                    if (!item.note) introFirefliesStart();
                 }
             }, LYRIC_FADE_MS);
         }
@@ -15163,6 +15305,7 @@ document.addEventListener('dragstart', function(e) {
             disableSecretEntry();
             if (rafId) cancelAnimationFrame(rafId);
             try { audio.pause(); } catch (e) {}
+            introFirefliesFadeOut();
             markShown();
 
             warmUpTransitionLayers();
@@ -15171,6 +15314,7 @@ document.addEventListener('dragstart', function(e) {
             document.title = 'Home';
             setTimeout(function () {
                 overlay.style.display = 'none';
+                introFirefliesStop();
             }, 1100);
         }
 
