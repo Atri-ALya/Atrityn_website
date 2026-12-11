@@ -9816,7 +9816,22 @@ body.light-theme .rounded-border13 {
 html[data-o4u-theme="dark"] .o4u-moon-group { opacity: 1; transform: scale(1) rotate(0deg); }
 html[data-o4u-theme="dark"] .o4u-sun-group { opacity: 0; transform: scale(0.5) rotate(-90deg); }
 @media screen and (max-width: 900px), screen and (hover: none) and (pointer: coarse) {
-    .about2-artist-links .about2-o4u-theme-pill { display: none !important; }
+    .about2-artist-links .about2-o4u-theme-pill {
+        position: static;
+        left: auto;
+        top: auto;
+        order: 2;
+    }
+    .about2-expand-frame.has-artist[data-artist-layer="4"] .about2-artist-links::before {
+        content: "";
+        order: 1;
+        flex: 0 0 100%;
+        height: 0;
+        margin-top: -16px;
+    }
+    .about2-expand-frame.has-artist[data-artist-layer="4"] .about2-artist-links a:nth-of-type(3) {
+        order: 2;
+    }
 }
 </style>
 </head>
