@@ -9781,6 +9781,33 @@ body.light-theme .rounded-border13 {
     background-color: var(--o4u-scrim, rgba(58, 58, 58, 0.82));
 }
 </style>
+<style id="o4u-theme-v1">
+#about2O4UThemeBtn {
+    display: none;
+    position: absolute;
+    top: 735px;
+    left: 1745px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: #111111;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s ease, background-color 0.32s ease;
+}
+html[data-o4u-theme="dark"] #about2O4UThemeBtn { background: #9d9c9c; }
+#about2O4UThemeBtn:hover { transform: scale(1.08); }
+.about2-expand-frame.has-artist[data-artist-layer="4"] #about2O4UThemeBtn {
+    display: block;
+    animation: o4uThemeBtnIn 0.32s ease;
+}
+@keyframes o4uThemeBtnIn { from { opacity: 0; } to { opacity: 1; } }
+@media screen and (max-width: 900px), screen and (hover: none) and (pointer: coarse) {
+    #about2O4UThemeBtn { display: none !important; }
+}
+</style>
 </head>
 
 <body>
@@ -10716,6 +10743,7 @@ body.light-theme .rounded-border13 {
             <a href="https://www.instagram.com/egornats" class="about2-artist-btn" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Instagram</a>
             <a href="https://www.vk.com/egornatsmusic" class="about2-artist-btn" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">VK</a>
         </div>
+        <button type="button" id="about2O4UThemeBtn" aria-label="Тёмная тема" aria-pressed="false" onclick="window.toggleAbout2O4UTheme && window.toggleAbout2O4UTheme(event)"></button>
         <div id="about2ArtistLayerPills" class="about2-artist-layer-pills" role="tablist" aria-label="Переключение слоёв">
             <button type="button" class="about2-artist-layer-pill" data-layer="1" aria-label="Слой 1" onclick="event.stopPropagation(); window.goToAboutArtistLayer && window.goToAboutArtistLayer(1);">1</button>
             <button type="button" class="about2-artist-layer-pill" data-layer="2" aria-label="Слой 2" onclick="event.stopPropagation(); window.goToAboutArtistLayer && window.goToAboutArtistLayer(2);">2</button>
@@ -12596,9 +12624,9 @@ let about2ArtistLayer = 1;
 let about2ArtistLayerAnimating = false;
 
 const ABOUT2_ARTIST_MOBILE_BG = 'assets/AllScreenshorts/screenshot 4_mobile.png';
-const ABOUT2_O4U_MOBILE_BG = 'assets/AllScreenshorts/O4U_mobile.png';
+let ABOUT2_O4U_MOBILE_BG = 'assets/AllScreenshorts/O4U_mobile.png';
 const ABOUT2_ARTIST_DESKTOP_BG = 'assets/AllScreenshorts/screenshot 4.png';
-const ABOUT2_O4U_DESKTOP_BG = 'assets/AllScreenshorts/background_O4U.png';
+let ABOUT2_O4U_DESKTOP_BG = 'assets/AllScreenshorts/background_O4U.png';
 
 let about2O4UScrimPromise = null;
 function about2LoadO4UScrim() {
@@ -12721,6 +12749,133 @@ window.toggleAbout2O4UPage = function (event) {
         list.__o4uBusy = false;
     }, 190);
 };
+
+/* ===== O4U: независимая тёмная тема (только слой 4 + плеер) ===== */
+const ABOUT2_O4U_THEME_KEY = 'o4u-theme-dark';
+const ABOUT2_O4U_THEMES = {
+    light: { desktopBg: 'assets/AllScreenshorts/background_O4U.png', mobileBg: 'assets/AllScreenshorts/O4U_mobile.png', photo: 'assets/AllScreenshorts/screenshot_4_4.png', cover: 'assets/Nats Oblojki/O4U.jpg' },
+    dark:  { desktopBg: 'assets/AllScreenshorts/background_dark_O4U.png', mobileBg: 'assets/AllScreenshorts/O4U_dark_mobile.png', photo: 'assets/AllScreenshorts/screenshot_4_4_dark.png', cover: 'assets/Nats Oblojki/O4U_dark.jpg' }
+};
+let about2O4UDark = false;
+let about2O4UThemeBusy = false;
+
+function about2O4UApplyConfig(dark) {
+    about2O4UDark = !!dark;
+    const t = about2O4UDark ? ABOUT2_O4U_THEMES.dark : ABOUT2_O4U_THEMES.light;
+    ABOUT2_O4U_DESKTOP_BG = t.desktopBg;
+    ABOUT2_O4U_MOBILE_BG = t.mobileBg;
+    about2ArtistPhotoSrc[4] = t.photo;
+    about2Tracks4.forEach(function (tr) { tr.cover = t.cover; });
+    document.documentElement.setAttribute('data-o4u-theme', about2O4UDark ? 'dark' : 'light');
+    const btn = document.getElementById('about2O4UThemeBtn');
+    if (btn) btn.setAttribute('aria-pressed', about2O4UDark ? 'true' : 'false');
+}
+
+function about2O4UCurrentBg() {
+    return (window.isMobileUI && window.isMobileUI()) ? ABOUT2_O4U_MOBILE_BG : ABOUT2_O4U_DESKTOP_BG;
+}
+
+function about2O4URefreshPlayer() {
+    const cover = about2Tracks4[0].cover;
+    document.querySelectorAll('#about2ExpandPlayer4 .about2-track-cover').forEach(function (img) { img.src = cover; });
+    const cur = about2CurrentTrackId ? findAbout2Track(about2CurrentTrackId) : null;
+    if (cur && cur.layer === 4) {
+        updateMiniPlayerContent(cur);
+        applyMediaSessionMetadata(cur);
+        applyAboutArtistAccent(cur);
+    }
+}
+
+function about2O4UPreload(src) {
+    return new Promise(function (resolve) {
+        const img = new Image();
+        const done = function () { resolve(); };
+        img.onload = function () { if (img.decode) { img.decode().then(done).catch(done); } else { done(); } };
+        img.onerror = done;
+        img.src = src;
+        setTimeout(done, 4000);
+    });
+}
+
+window.setAbout2O4UTheme = function (dark, animate) {
+    dark = !!dark;
+    if (dark === about2O4UDark || about2O4UThemeBusy) return;
+    try { localStorage.setItem(ABOUT2_O4U_THEME_KEY, dark ? '1' : '0'); } catch (e) { }
+
+    const frame = document.getElementById('about2ExpandFrame');
+    const visible = !!frame && about2ExpandOpen && about2ExpandItemId === 'a2-item1' && about2ArtistLayer === 4;
+
+    about2O4UApplyConfig(dark);
+    about2O4UScrimPromise = null;
+
+    if (!visible || !animate) {
+        about2LoadO4UScrim();
+        about2O4URefreshPlayer();
+        return;
+    }
+
+    about2O4UThemeBusy = true;
+    about2ArtistLayerAnimating = true;
+    const outMs = 220, inMs = 320, ease = 'ease';
+    const bgImg = document.getElementById('about2ExpandImg');
+    const photo = document.getElementById('about2ExpandPhoto');
+    const scrim = document.getElementById('about2ExpandScrim');
+    const covers = Array.prototype.slice.call(document.querySelectorAll('#about2ExpandPlayer4 .about2-track-cover'));
+    const fading = [bgImg, photo].concat(covers).filter(Boolean);
+
+    const prevScrimTransition = scrim ? scrim.style.transition : '';
+    if (scrim) scrim.style.transition = 'background-color ' + inMs + 'ms ' + ease;
+    const scrimReady = about2LoadO4UScrim();
+
+    const bgSrc = about2O4UCurrentBg();
+    const photoSrc = about2ArtistPhotoSrc[4];
+    const coverSrc = about2Tracks4[0].cover;
+    const loaded = Promise.all([about2O4UPreload(bgSrc), about2O4UPreload(photoSrc), about2O4UPreload(coverSrc), scrimReady]);
+
+    fading.forEach(function (el) {
+        el.style.transition = 'opacity ' + outMs + 'ms ' + ease;
+        el.style.opacity = '0';
+    });
+
+    const waitOut = new Promise(function (r) { setTimeout(r, outMs); });
+    Promise.all([waitOut, loaded]).then(function () {
+        if (bgImg) bgImg.src = bgSrc;
+        if (photo) photo.src = photoSrc;
+        covers.forEach(function (img) { img.src = coverSrc; });
+        about2O4URefreshPlayer();
+
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+                fading.forEach(function (el) {
+                    el.style.transition = 'opacity ' + inMs + 'ms ' + ease;
+                    el.style.opacity = '1';
+                });
+                setTimeout(function () {
+                    covers.forEach(function (img) { img.style.opacity = ''; img.style.transition = ''; });
+                    if (scrim) scrim.style.transition = prevScrimTransition;
+                    about2O4UThemeBusy = false;
+                    about2ArtistLayerAnimating = false;
+                }, inMs + 20);
+            });
+        });
+    });
+};
+
+window.toggleAbout2O4UTheme = function (event) {
+    if (event) event.stopPropagation();
+    if (about2ArtistLayerAnimating || about2O4UThemeBusy) return;
+    window.setAbout2O4UTheme(!about2O4UDark, true);
+};
+
+(function () {
+    let saved = null;
+    try { saved = localStorage.getItem(ABOUT2_O4U_THEME_KEY); } catch (e) { }
+    about2O4UApplyConfig(saved === '1');
+    document.addEventListener('DOMContentLoaded', function () {
+        const btn = document.getElementById('about2O4UThemeBtn');
+        if (btn) btn.setAttribute('aria-pressed', about2O4UDark ? 'true' : 'false');
+    });
+})();
 
 const about2MarqueeMQ = window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)');
 const about2MarqueeEls = new Set();
