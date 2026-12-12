@@ -8095,6 +8095,11 @@ body.light-theme .rounded-border13 {
     body:has(#contact.section.active) #mobileTopScrim {
         opacity: 1 !important;
     }
+    /* Любимый исполнитель (слои 1-4): шапка всегда на месте, даже если слой
+       открыт из мини-плеера поверх другого раздела (например, Главной) */
+    body.about2-expanded:has(.about2-expand-frame.has-artist) #mobileTopScrim {
+        opacity: 1 !important;
+    }
 }
 @media screen and (min-width: 901px) and (hover: hover) and (pointer: fine) { #mobileTopScrim { display: none !important; } }
 </style>
@@ -10169,15 +10174,15 @@ html[data-o4u-theme="dark"] .o4u-sun-group { opacity: 0; transform: scale(0.5) r
     <div id="home" class="section active">
         <div>
             <div class="title visible" data-en="Добро пожаловать на мой сайт" data-ru="Добро пожаловать на мой сайт">Добро пожаловать на мой сайт</div>
-            <div class="subtitle-gray visible" data-en="17 лет, увлечённый разработчик сайтов и развивающийся программист." data-ru="17 лет, увлечённый разработчик сайтов и развивающийся программист.">17 лет, увлечённый разработчик сайтов и развивающийся программист.</div>
+            <div class="subtitle-gray visible" data-en="16 лет, увлечённый разработчик сайтов и развивающийся программист." data-ru="16 лет, увлечённый разработчик сайтов и развивающийся программист.">16 лет, увлечённый разработчик сайтов и развивающийся программист.</div>
             <div class="subtitle-gray visible" data-en="Полностью самоучка. Разговариваю на русском и английском языке."data-ru="Полностью самоучка. Разговариваю на русском и английском языке.">Полностью самоучка. Разговариваю на русском и английском языке.</div>
 
             <div class="mobile-home-heading" aria-label="Главная">
                 <div class="mobile-home-title" data-en="Добро пожаловать на мой сайт" data-ru="Добро пожаловать на мой сайт">Добро пожаловать на мой сайт</div>
                 <div class="mobile-home-subtitle"
-                     data-en="17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Разговариваю на русском и английском языке."
-                     data-ru="17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Разговариваю на русском и английском языке.">
-                    17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>
+                     data-en="16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Разговариваю на русском и английском языке."
+                     data-ru="16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Разговариваю на русском и английском языке.">
+                    16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>
                     Полностью самоучка. Разговариваю на русском и английском языке.
                 </div>
             </div>
@@ -10249,7 +10254,7 @@ html[data-o4u-theme="dark"] .o4u-sun-group { opacity: 0; transform: scale(0.5) r
     <div id="about" class="section inactive">
         <div>
             <div class="title" data-en="About me" data-ru="Обо мне">Обо мне</div>
-            <div class="subtitle" data-en="17 years old, a passionate website developer and a growing programmer.<br>Completely self-taught. Fluent in Russian and English.<br>Programming for over 2 years now. <span class='about-recent-badge'>Recently<span class='about-recent-tooltip'>August 2026</span></span> got back into it." data-ru="17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Владею русским и английским языками.<br>В программировании уже более 2 лет. <span class='about-recent-badge'>Недавно<span class='about-recent-tooltip'>Август 2026</span></span> вернулся в сферу.">17 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Владею русским и английским языками.<br>В программировании уже более 2 лет. <span class='about-recent-badge'>Недавно<span class='about-recent-tooltip'>Август 2026</span></span> вернулся в сферу.</div>
+            <div class="subtitle" data-en="16 years old, a passionate website developer and a growing programmer.<br>Completely self-taught. Fluent in Russian and English.<br>Programming for over 2 years now. <span class='about-recent-badge'>Recently<span class='about-recent-tooltip'>August 2026</span></span> got back into it." data-ru="16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Владею русским и английским языками.<br>В программировании уже более 2 лет. <span class='about-recent-badge'>Недавно<span class='about-recent-tooltip'>Август 2026</span></span> вернулся в сферу.">16 лет, увлечённый разработчик сайтов и развивающийся программист.<br>Полностью самоучка. Владею русским и английским языками.<br>В программировании уже более 2 лет. <span class='about-recent-badge'>Недавно<span class='about-recent-tooltip'>Август 2026</span></span> вернулся в сферу.</div>
             <div class="studying-title visible" data-en="Изучаю" data-ru="Изучаю">Изучаю</div>
             <div class="studying-text visible" data-en="Стараюсь изучать все самостоятельно. В помощь мне<br>интернет видео и разные источники." data-ru="Стараюсь изучать все самостоятельно. В помощь мне<br>интернет видео и разные источники.">Стараюсь изучать все самостоятельно. В помощь мне<br>интернет видео и разные источники.</div>
             <div class="software-title visible" data-en="Программное обеспечение" data-ru="Программное обеспечение">Программное обеспечение</div>
